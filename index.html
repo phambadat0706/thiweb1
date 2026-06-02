@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Flexbox và Grid</title>
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f5f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- NAVBAR (Header) --- */
+        .navbar {
+            background-color: #1e293b;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .navbar ul li a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .navbar ul li a:hover {
+            color: #fff;
+        }
+
+        /* --- MAIN LAYOUT (Sidebar + Content) --- */
+        .main-container {
+            display: flex;
+            flex: 1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background-color: #ffffff;
+            padding: 30px 20px;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .sidebar h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 12px;
+        }
+
+        .sidebar ul li a {
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            padding: 4px 0;
+        }
+
+        .sidebar ul li a:hover {
+            color: #2563eb;
+        }
+
+        /* Main Content */
+        .content {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            overflow-x: hidden;
+        }
+
+        /* Khối bo góc chung */
+        .card-panel {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        /* --- SECTION 1: HERO BANNER (Flexbox) --- */
+        .hero-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-left {
+            flex: 1;
+        }
+
+        .hero-left h1 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .hero-left p {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .hero-right-box {
+            width: 180px;
+            height: 120px;
+            background-color: #e0f2fe;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- SECTION 2: STATS CARDS (Grid 3 cột) --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* --- SECTION 3: PRODUCT LIST (Grid 4 cột) --- */
+        .product-section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-image-placeholder {
+            width: 100%;
+            height: 140px;
+            background-color: #fef3c7;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b45309;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto; /* Đẩy footer xuống đáy card */
+        }
+
+        .product-price {
+            color: #16a34a;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .btn-buy {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        /* --- SECTION 4: GRID TEMPLATE AREAS --- */
+        .area-section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .area-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        .area-box h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .area-box p {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* --- RESPONSIVE RESPONSIVE (Tự co giãn khi màn hình nhỏ) --- */
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            .area-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .hero-right-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">MyWebsite</div>
+        <nav>
+            <ul>
+                <li><a href="#">Trang chủ</a></li>
+                <li><a href="#">Sản phẩm</a></li>
+                <li><a href="#">Dịch vụ</a></li>
+                <li><a href="#">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        
+        <aside class="sidebar">
+            <h3>Sidebar</h3>
+            <ul>
+                <li><a href="#">• Dashboard</a></li>
+                <li><a href="#">• Quản lý sản phẩm</a></li>
+                <li><a href="#">• Quản lý người dùng</a></li>
+                <li><a href="#">• Báo cáo</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+
+            <section class="card-panel hero-section">
+                <div class="hero-left">
+                    <h1>Demo Flexbox và Grid</h1>
+                    <p>Flexbox phù hợp để căn chỉnh các phần tử theo một chiều. Grid phù hợp để xây dựng bố cục hai chiều gồm hàng và cột.</p>
+                    <div class="btn-group">
+                        <button class="btn btn-primary">Bắt đầu</button>
+                        <button class="btn btn-secondary">Xem thêm</button>
+                    </div>
+                </div>
+                <div class="hero-right-box">
+                    FLEXBOX
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">120</div>
+                    <div class="stat-label">Người dùng</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">35</div>
+                    <div class="stat-label">Sản phẩm</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">89%</div>
+                    <div class="stat-label">Hiệu suất</div>
+                </div>
+            </section>
+
+            <section class="product-section">
+                <h2>Danh sách sản phẩm</h2>
+                <div class="product-grid">
+                    
+                    <div class="product-card">
+                        <div class="product-image-placeholder">Ảnh 1</div>
+                        <div class="product-title">Sản phẩm 1</div>
+                        <div class="product-desc">Mô tả ngắn về sản phẩm.</div>
+                        <div class="product-footer">
+                            <span class="product-price">100K</span>
+                            <button class="btn-buy">Mua</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-placeholder">Ảnh 2</div>
+                        <div class="product-title">Sản phẩm 2</div>
+                        <div class="product-desc">Mô tả ngắn về sản phẩm.</div>
+                        <div class="product-footer">
+                            <span class="product-price">150K</span>
+                            <button class="btn-buy">Mua</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-placeholder">Ảnh 3</div>
+                        <div class="product-title">Sản phẩm 3</div>
+                        <div class="product-desc">Mô tả ngắn về sản phẩm.</div>
+                        <div class="product-footer">
+                            <span class="product-price">200K</span>
+                            <button class="btn-buy">Mua</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-placeholder">Ảnh 4</div>
+                        <div class="product-title">Sản phẩm 4</div>
+                        <div class="product-desc">Mô tả ngắn về sản phẩm.</div>
+                        <div class="product-footer">
+                            <span class="product-price">250K</span>
+                            <button class="btn-buy">Mua</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="area-section">
+                <h2>Demo grid-template-areas</h2>
+                <div class="area-grid">
+                    <div class="card-panel area-box">
+                        <h3>Box 1</h3>
+                        <p>Vùng nhỏ bên trái phía trên.</p>
+                    </div>
+                    <div class="card-panel area-box">
+                        <h3>Box 2</h3>
+                        <p>Vùng lớn bên phải. Phần này dùng CSS Grid với <code>grid-template-areas</code>.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
